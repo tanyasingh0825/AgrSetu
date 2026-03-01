@@ -24,7 +24,11 @@ import {
   LogOut,
   ArrowRight,
   Filter,
-  User
+  User,
+  Image,
+  Video,
+  Camera,
+  Play
 } from 'lucide-react';
 
 // Import new components
@@ -280,8 +284,11 @@ const PriceCalculator = () => {
           >
             <h3 style={{ color: 'rgba(255,255,255,0.8)', fontWeight: '400' }}>Estimated Payment</h3>
             <div style={{ fontSize: '4rem', fontWeight: '800', margin: '1rem 0' }}>₹{estimatedPrice.toLocaleString()}</div>
-            <p style={{ opacity: 0.8, marginBottom: '2rem' }}>Based on ₹2,500 base rate + quality bonus</p>
-            <button className="btn-accent" style={{ background: 'white', color: 'var(--primary)', width: '100%' }}>Sell This Batch</button>
+            <p style={{ opacity: 0.8, marginBottom: '2rem' }}>Based on base rate + quality bonus*</p>
+            <div style={{ background: 'rgba(255,255,255,0.1)', padding: '1rem', borderRadius: '12px', marginBottom: '2rem', fontSize: '0.9rem' }}>
+              <p>*Final deal depends on verification of your parali photos and videos by our quality experts.</p>
+            </div>
+            <button className="btn-accent" style={{ background: 'white', color: 'var(--primary)', width: '100%' }}>Proceed to List</button>
           </motion.div>
         </div>
       </div>
@@ -372,7 +379,28 @@ const FormSection = () => {
                   <input type="date" />
                 </div>
               </div>
-              <button type="submit" className="btn-primary" style={{ marginTop: '1rem', width: 'fit-content' }}>Register Listing</button>
+
+              <div className="grid-2" style={{ marginTop: '0.5rem' }}>
+                <div style={{ border: '2px dashed #ddd', borderRadius: '12px', padding: '1.5rem', textAlign: 'center', cursor: 'pointer' }}>
+                  <Camera color="var(--primary)" size={32} style={{ marginBottom: '8px' }} />
+                  <p style={{ fontSize: '0.9rem', fontWeight: '600' }}>Upload Photo</p>
+                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Show parali color & texture</p>
+                </div>
+                <div style={{ border: '2px dashed #ddd', borderRadius: '12px', padding: '1.5rem', textAlign: 'center', cursor: 'pointer' }}>
+                  <Play color="var(--primary)" size={32} style={{ marginBottom: '8px' }} />
+                  <p style={{ fontSize: '0.9rem', fontWeight: '600' }}>Upload Video</p>
+                  <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>360° view of the stash</p>
+                </div>
+              </div>
+
+              <div style={{ background: '#fff9e6', padding: '1rem', borderRadius: '12px', border: '1px solid #ffeeba' }}>
+                <p style={{ fontSize: '0.85rem', color: '#856404', display: 'flex', gap: '8px' }}>
+                  <ShieldCheck size={18} />
+                  Our team will verify the content quality before closing the deal.
+                </p>
+              </div>
+
+              <button type="submit" className="btn-primary" style={{ marginTop: '1rem', width: 'fit-content' }}>Submit Listing for Verification</button>
             </form>
           </div>
         </div>
