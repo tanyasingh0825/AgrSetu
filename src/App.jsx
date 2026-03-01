@@ -28,7 +28,10 @@ import {
   Image,
   Video,
   Camera,
-  Play
+  Play,
+  Brain,
+  Cpu,
+  BarChart3
 } from 'lucide-react';
 
 // Import new components
@@ -284,11 +287,15 @@ const PriceCalculator = () => {
           >
             <h3 style={{ color: 'rgba(255,255,255,0.8)', fontWeight: '400' }}>Estimated Payment</h3>
             <div style={{ fontSize: '4rem', fontWeight: '800', margin: '1rem 0' }}>₹{estimatedPrice.toLocaleString()}</div>
-            <p style={{ opacity: 0.8, marginBottom: '2rem' }}>Based on base rate + quality bonus*</p>
-            <div style={{ background: 'rgba(255,255,255,0.1)', padding: '1rem', borderRadius: '12px', marginBottom: '2rem', fontSize: '0.9rem' }}>
-              <p>*Final deal depends on verification of your parali photos and videos by our quality experts.</p>
+            <p style={{ opacity: 0.8, marginBottom: '2rem' }}>AI-Verified Quality Bonus included*</p>
+            <div style={{ background: 'rgba(255,255,255,0.1)', padding: '1.2rem', borderRadius: '15px', marginBottom: '2rem', textAlign: 'left' }}>
+              <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '8px' }}>
+                <Brain size={18} color="white" />
+                <span style={{ fontWeight: '600', fontSize: '0.9rem' }}>Ceres-AI Analysis Engine</span>
+              </div>
+              <p style={{ fontSize: '0.8rem', opacity: 0.9 }}>Our AI analyzes your media to determine moisture-to-carbon ratio and categorizes it for specific biochar product lines.</p>
             </div>
-            <button className="btn-accent" style={{ background: 'white', color: 'var(--primary)', width: '100%' }}>Proceed to List</button>
+            <button className="btn-accent" style={{ background: 'white', color: 'var(--primary)', width: '100%' }}>Scan & List Parali</button>
           </motion.div>
         </div>
       </div>
@@ -393,14 +400,22 @@ const FormSection = () => {
                 </div>
               </div>
 
-              <div style={{ background: '#fff9e6', padding: '1rem', borderRadius: '12px', border: '1px solid #ffeeba' }}>
-                <p style={{ fontSize: '0.85rem', color: '#856404', display: 'flex', gap: '8px' }}>
-                  <ShieldCheck size={18} />
-                  Our team will verify the content quality before closing the deal.
+              <div style={{ background: '#e3f2fd', padding: '1.2rem', borderRadius: '12px', border: '1px solid #bbdefb' }}>
+                <p style={{ fontSize: '0.85rem', color: '#0d47a1', display: 'flex', gap: '10px', alignItems: 'center', fontWeight: '600' }}>
+                  <Cpu size={20} />
+                  Automated AI Grade Verification
                 </p>
+                <div style={{ marginTop: '0.8rem', display: 'flex', gap: '15px' }}>
+                  <div style={{ flex: 1, padding: '8px', background: 'white', borderRadius: '8px', fontSize: '0.75rem' }}>
+                    <span style={{ fontWeight: '800', color: 'var(--primary)' }}>Level 1:</span> High-Carbon (Soil-Grade)
+                  </div>
+                  <div style={{ flex: 1, padding: '8px', background: 'white', borderRadius: '8px', fontSize: '0.75rem' }}>
+                    <span style={{ fontWeight: '800', color: 'var(--accent)' }}>Level 2:</span> Fuel-Grade Char
+                  </div>
+                </div>
               </div>
 
-              <button type="submit" className="btn-primary" style={{ marginTop: '1rem', width: 'fit-content' }}>Submit Listing for Verification</button>
+              <button type="submit" className="btn-primary" style={{ marginTop: '1rem', width: 'fit-content' }}>Submit for AI Analysis</button>
             </form>
           </div>
         </div>
