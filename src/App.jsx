@@ -61,7 +61,6 @@ const Navbar = ({ isLoggedIn, setIsLoggedIn }) => {
         </Link>
         <div style={{ display: 'flex', gap: '2rem', alignItems: 'center', fontWeight: '500' }}>
           <Link to="/" style={{ color: location.pathname === '/' ? 'var(--primary)' : 'var(--primary-dark)' }}>Home</Link>
-          <Link to="/buyer" style={{ color: location.pathname === '/buyer' ? 'var(--primary)' : 'var(--primary-dark)' }}>Buyer Portal</Link>
 
           {isLoggedIn ? (
             <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
@@ -326,8 +325,8 @@ const FormSection = () => {
               <div style={{ display: 'flex', gap: '1rem' }}>
                 <div style={{ background: 'rgba(255,255,255,0.2)', padding: '10px', borderRadius: '10px' }}><ShieldCheck size={20} /></div>
                 <div>
-                  <p style={{ fontWeight: '600' }}>Verified Buyers</p>
-                  <p style={{ fontSize: '0.9rem' }}>ISO Certified Biochar Units</p>
+                  <p style={{ fontWeight: '600' }}>Direct Purchase</p>
+                  <p style={{ fontSize: '0.9rem' }}>ISO Certified Biochar Unit</p>
                 </div>
               </div>
             </div>
@@ -384,131 +383,6 @@ const FormSection = () => {
 
 // --- NEW COMPONENT: Buyer Dashboard ---
 
-const BuyerDashboard = () => {
-  const listings = [
-    { id: "PR-342", farmer: "Rajesh K.", location: "Ambala", quantity: "12 Tons", quality: "Premium", price: "₹28,500", status: "Available" },
-    { id: "PR-345", farmer: "Sohan Singh", location: "Karnal", quantity: "8 Tons", quality: "Standard", price: "₹18,200", status: "In Transit" },
-    { id: "PR-348", farmer: "Mandeep P.", location: "Patiala", quantity: "25 Tons", quality: "Premium", price: "₹62,000", status: "Verified" },
-  ];
-
-  return (
-    <div style={{ background: '#f8f9fa', minHeight: '100vh', paddingTop: '100px' }}>
-      <div className="container" style={{ display: 'grid', gridTemplateColumns: '280px 1fr', gap: '2rem' }}>
-        {/* Sidebar */}
-        <aside>
-          <div className="glass-panel" style={{ padding: '2rem', height: 'fit-content' }}>
-            <div style={{ marginBottom: '2rem' }}>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: '600', textTransform: 'uppercase' }}>Main Menu</p>
-              <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '1rem' }}>
-                <a href="#" style={{ display: 'flex', gap: '10px', alignItems: 'center', background: 'var(--primary)', color: 'white', padding: '12px', borderRadius: '10px' }}>
-                  <LayoutDashboard size={18} /> Overview
-                </a>
-                <a href="#" style={{ display: 'flex', gap: '10px', alignItems: 'center', padding: '12px', borderRadius: '10px' }}>
-                  <Search size={18} /> Browse Listings
-                </a>
-                <a href="#" style={{ display: 'flex', gap: '10px', alignItems: 'center', padding: '12px', borderRadius: '10px' }}>
-                  <TrendingUp size={18} /> Market Trends
-                </a>
-              </nav>
-            </div>
-            <div>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: '600', textTransform: 'uppercase' }}>Account</p>
-              <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '1rem' }}>
-                <a href="#" style={{ display: 'flex', gap: '10px', alignItems: 'center', padding: '12px', borderRadius: '10px' }}>
-                  <Bell size={18} /> Notifications
-                </a>
-                <a href="#" style={{ display: 'flex', gap: '10px', alignItems: 'center', padding: '12px', borderRadius: '10px' }}>
-                  <Settings size={18} /> Settings
-                </a>
-              </nav>
-            </div>
-          </div>
-        </aside>
-
-        {/* Main Content */}
-        <main>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-            <div>
-              <h2 style={{ fontSize: '2rem' }}>Global Biochar Units <CheckCircle2 size={24} color="var(--primary)" style={{ verticalAlign: 'middle', marginLeft: '8px' }} /></h2>
-              <p style={{ color: 'var(--text-muted)' }}>Welcome back, Procurement Lead</p>
-            </div>
-            <div style={{ display: 'flex', gap: '1rem' }}>
-              <div className="glass-panel" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Wallet size={18} color="var(--primary)" />
-                <span style={{ fontWeight: '700' }}>₹4,50,000</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid-3" style={{ marginBottom: '2rem' }}>
-            <div className="glass-panel" style={{ padding: '1.5rem', borderLeft: '4px solid var(--primary)' }}>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Active Orders</p>
-              <p style={{ fontSize: '1.8rem', fontWeight: '800' }}>12</p>
-            </div>
-            <div className="glass-panel" style={{ padding: '1.5rem', borderLeft: '4px solid var(--accent)' }}>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Total Biomass Procured</p>
-              <p style={{ fontSize: '1.8rem', fontWeight: '800' }}>450 Tons</p>
-            </div>
-            <div className="glass-panel" style={{ padding: '1.5rem', borderLeft: '4px solid #42a5f5' }}>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Carbon Credits Earned</p>
-              <p style={{ fontSize: '1.8rem', fontWeight: '800' }}>85.2 kg</p>
-            </div>
-          </div>
-
-          <div className="glass-panel" style={{ padding: '2rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-              <h3>Recent Listings Near You</h3>
-              <button style={{ background: 'none', border: 'none', color: 'var(--primary)', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                View All <ArrowRight size={16} />
-              </button>
-            </div>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                <thead>
-                  <tr style={{ textAlign: 'left', borderBottom: '1px solid #eee' }}>
-                    <th style={{ padding: '12px', color: 'var(--text-muted)' }}>ID</th>
-                    <th style={{ padding: '12px', color: 'var(--text-muted)' }}>Farmer</th>
-                    <th style={{ padding: '12px', color: 'var(--text-muted)' }}>Location</th>
-                    <th style={{ padding: '12px', color: 'var(--text-muted)' }}>Qty</th>
-                    <th style={{ padding: '12px', color: 'var(--text-muted)' }}>Quality</th>
-                    <th style={{ padding: '12px', color: 'var(--text-muted)' }}>Price</th>
-                    <th style={{ padding: '12px', color: 'var(--text-muted)' }}>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {listings.map((l, i) => (
-                    <tr key={i} style={{ borderBottom: '1px solid #f9f9f9' }}>
-                      <td style={{ padding: '12px', fontWeight: '600' }}>{l.id}</td>
-                      <td style={{ padding: '12px' }}>{l.farmer}</td>
-                      <td style={{ padding: '12px' }}><MapPin size={14} inline /> {l.location}</td>
-                      <td style={{ padding: '12px' }}>{l.quantity}</td>
-                      <td style={{ padding: '12px' }}>
-                        <span style={{
-                          background: l.quality === 'Premium' ? '#e8f5e9' : '#fff3e0',
-                          color: l.quality === 'Premium' ? '#2e7d32' : '#ef6c00',
-                          padding: '4px 8px',
-                          borderRadius: '6px',
-                          fontSize: '0.8rem',
-                          fontWeight: '600'
-                        }}>{l.quality}</span>
-                      </td>
-                      <td style={{ padding: '12px', fontWeight: '700' }}>{l.price}</td>
-                      <td style={{ padding: '12px' }}>
-                        <button className="btn-primary" style={{ padding: '6px 12px', fontSize: '0.8rem' }}>Buy Batch</button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </main>
-      </div>
-      <div style={{ height: '100px' }}></div>
-    </div>
-  );
-};
-
 const Footer = () => {
   return (
     <footer style={{ padding: '60px 0', background: 'var(--primary-dark)', color: 'white' }}>
@@ -550,7 +424,6 @@ export default function App() {
         <Navbar isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/buyer" element={<BuyerDashboard />} />
           <Route
             path="/seller-auth"
             element={<SellerAuth setIsLoggedIn={setIsLoggedIn} setSellerData={setSellerData} />}
