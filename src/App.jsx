@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Sprout,
@@ -23,19 +23,31 @@ import {
   LayoutDashboard,
   LogOut,
   ArrowRight,
-  Filter
+  Filter,
+  User
 } from 'lucide-react';
+
+// Import new components
+import SellerAuth from './components/SellerAuth';
+import SellerDashboard from './components/SellerDashboard';
 
 // --- Components ---
 
-const Navbar = () => {
+const Navbar = ({ isLoggedIn, setIsLoggedIn }) => {
   const [scrolled, setScrolled] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    navigate('/');
+  };
 
   return (
     <nav className={`glass-nav ${scrolled ? 'scrolled' : ''}`} style={{
@@ -48,9 +60,26 @@ const Navbar = () => {
           <span style={{ fontSize: '1.5rem', fontWeight: '800', letterSpacing: '-0.5px', color: 'var(--primary-dark)' }}>AgrSetu</span>
         </Link>
         <div style={{ display: 'flex', gap: '2rem', alignItems: 'center', fontWeight: '500' }}>
-          <Link to="/" style={{ color: 'var(--primary-dark)' }}>Home</Link>
-          <Link to="/buyer" style={{ color: 'var(--primary-dark)' }}>Buyer Portal</Link>
-          <button className="btn-primary" style={{ padding: '8px 20px' }}>Sell Parali</button>
+          <Link to="/" style={{ color: location.pathname === '/' ? 'var(--primary)' : 'var(--primary-dark)' }}>Home</Link>
+          <Link to="/buyer" style={{ color: location.pathname === '/buyer' ? 'var(--primary)' : 'var(--primary-dark)' }}>Buyer Portal</Link>
+
+          {isLoggedIn ? (
+            <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
+              <Link to="/seller-dashboard" style={{ color: location.pathname === '/seller-dashboard' ? 'var(--primary)' : 'var(--primary-dark)', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <LayoutDashboard size={18} /> Dashboard
+              </Link>
+              <button
+                onClick={handleLogout}
+                style={{ background: 'none', color: '#ff5252', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: '600' }}
+              >
+                <LogOut size={18} /> Logout
+              </button>
+            </div>
+          ) : (
+            <Link to="/seller-auth" className="btn-primary" style={{ padding: '8px 20px' }}>
+              Seller Login
+            </Link>
+          )}
         </div>
       </div>
     </nav>
@@ -85,7 +114,7 @@ const Hero = () => {
             Don't burn it, earn from it. AgrSetu connects you with biochar producers who value your crop residue based on quality and weight.
           </p>
           <div style={{ display: 'flex', gap: '1rem' }}>
-            <button className="btn-primary" style={{ fontSize: '1.1rem' }}>Get Started <ChevronRight size={20} /></button>
+            <Link to="/seller-auth" className="btn-primary" style={{ fontSize: '1.1rem' }}>Get Started <ChevronRight size={20} /></Link>
             <button className="glass-panel" style={{ padding: '12px 28px', border: '1px solid #ddd', fontWeight: '600' }}>Check Prices</button>
           </div>
         </motion.div>
@@ -512,13 +541,24 @@ const HomePage = () => (
 );
 
 export default function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [sellerData, setSellerData] = useState(null);
+
   return (
     <Router>
       <div className="app-wrapper">
-        <Navbar />
+        <Navbar isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/buyer" element={<BuyerDashboard />} />
+          <Route
+            path="/seller-auth"
+            element={<SellerAuth setIsLoggedIn={setIsLoggedIn} setSellerData={setSellerData} />}
+          />
+          <Route
+            path="/seller-dashboard"
+            element={<SellerDashboard sellerData={sellerData} />}
+          />
         </Routes>
         <Footer />
       </div>
